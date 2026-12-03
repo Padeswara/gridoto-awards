@@ -1,0 +1,111 @@
+.gallery-section {
+  padding-bottom: 50px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 42px;
+}
+
+.gallery-thumbnail {
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.gallery-thumbnail img {
+  width: 100%;
+  aspect-ratio: 347 / 231;
+  object-fit: cover;
+}
+
+.gallery-dialog {
+  --gallery-arrow-size: 44px;
+  --gallery-dialog-gap: 12px;
+  --gallery-dialog-edge-space: 32px;
+  max-width: calc(100vw - var(--gallery-dialog-edge-space));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.gallery-dialog::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.gallery-dialog__content {
+  display: grid;
+  grid-template-columns: var(--gallery-arrow-size) minmax(0, auto) var(--gallery-arrow-size);
+  grid-template-areas: '. count .' 'prev photo next';
+  align-items: center;
+  gap: var(--gallery-dialog-gap);
+}
+
+.gallery-dialog__count {
+  grid-area: count;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-dialog__photo {
+  grid-area: photo;
+  width: min(694px, calc(100vw - var(--gallery-dialog-edge-space) - 2 * (var(--gallery-arrow-size) + var(--gallery-dialog-gap))));
+  height: auto;
+  max-height: calc(100dvh - 108px);
+  object-fit: contain;
+}
+
+.gallery-dialog__prev {
+  grid-area: prev;
+}
+
+.gallery-dialog__prev svg {
+  transform: scaleX(-1);
+}
+
+.gallery-dialog__next {
+  grid-area: next;
+}
+
+.gallery-dialog__prev,
+.gallery-dialog__next {
+  display: grid;
+  place-items: center;
+  height: var(--gallery-arrow-size);
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #111;
+}
+
+.gallery-dialog__prev:focus-visible,
+.gallery-dialog__next:focus-visible {
+  outline-offset: -4px;
+}
+
+html:has(.gallery-dialog[open]) {
+  overflow: hidden;
+}
+
+.mobile-home .gallery-section {
+  padding-bottom: 40px;
+}
+
+.mobile-home .gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .gallery-dialog {
+    --gallery-dialog-gap: 6px;
+    --gallery-dialog-edge-space: 16px;
+  }
+}

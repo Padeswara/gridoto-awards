@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="947.981" height="1086.18" viewBox="0 0 947.981 1086.18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M43.0516 381.409H685.807V1047.51H43.0516V381.409Z" fill="black"/>
+<g id="Clip path group">
+<mask id="mask0_0_23" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="948" height="1087">
+<path id="Vector_2" d="M120.762 1086.18L2.72478e-06 947.815L827.219 0.00012207L947.981 138.367L120.762 1086.18Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_23)">
+<path id="Vector_3" d="M169.067 -276.734L1044.59 726.428L169.067 1729.59L-706.457 726.428L169.067 -276.734Z" fill="url(#paint0_radial_0_23)"/>
+</g>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_23" cx="0" cy="0" r="1" gradientTransform="matrix(295.385 338.448 -295.385 338.448 474.45 545.631)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B3B3B3"/>
+<stop offset="0.113095" stop-color="#A6A6A6"/>
+<stop offset="0.366667" stop-color="#7D7D7D"/>
+<stop offset="0.720238" stop-color="#3A3A3A"/>
+<stop offset="1"/>
+</radialGradient>
+</defs>
+</svg>
