@@ -30,31 +30,20 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const navigation = document.getElementById('main-nav');
 
-  function selectYear(year) {
-    document.querySelectorAll('.year-picker [data-year]').forEach(button => {
-      const active = button.dataset.year === String(year);
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-  }
-
   function selectCategory(category) {
     if (!['mobil', 'motor'].includes(category)) return;
-    // Switch the two hardcoded groups; card contents stay in HTML.
     tabs.forEach(tab => {
       const active = tab.dataset.category === category;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !active;
+      const controlledIds = tab.getAttribute('aria-controls').split(/\s+/);
+      controlledIds.forEach(id => {
+        const panel = document.getElementById(id);
+        if (panel) panel.hidden = !active;
+      });
     });
   }
-
-  document.querySelector('.year-picker')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-year]');
-    if (button) selectYear(button.dataset.year);
-  });
 
   document.querySelector('.year-next')?.addEventListener('click', () => {
     if (!yearOptions) return;

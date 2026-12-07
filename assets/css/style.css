@@ -250,7 +250,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   align-items: center;
   width: 627px;
   height: 99px;
-  margin: 17px auto 0;
+  margin: 32px auto 0;
   display: flex;
 }
 
@@ -310,7 +310,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   transition: background .2s;
 }
 
-.year-option[aria-pressed="true"] {
+.year-option[aria-current="date"] {
   background-color: #ff00004f;
 }
 
@@ -328,8 +328,166 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   height: 18px;
 }
 
+.featured-awards {
+  width: var(--content-width);
+  margin-inline: auto;
+  margin-top: 32px;
+  display: grid;
+  gap: 32px;
+}
+
+.car-of-year,
+.favorite-car {
+  position: relative;
+}
+
+.car-of-year {
+  display: grid;
+  align-items: center;
+  aspect-ratio: 972 / 384;
+  border-radius: 18px;
+  background: #100c08;
+  color: #faf5ed;
+}
+
+.car-of-year__stage {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: url('../img/bg-winner-oty.png') center / 100% 100% no-repeat;
+}
+
+.car-of-year__vehicle {
+  position: absolute;
+  top: -10%;
+  left: 48.3%;
+  width: 56.6%;
+  max-width: none;
+}
+
+.car-of-year__copy {
+  position: relative;
+  margin: 12px 0 0 7%;
+}
+
+.car-of-year__badge {
+  width: 130px;
+  margin-bottom: 5px;
+}
+
+.car-of-year h2 {
+  width: fit-content;
+  background: linear-gradient(180deg, #ffe8b0, #d6a663 56%, #f5c98a);
+  background-clip: text;
+  color: transparent;
+  font-size: 43px;
+  font-weight: 900;
+  line-height: 47px;
+}
+
+.car-of-year__name {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.car-of-year__description {
+  margin-top: 12px;
+  color: #c4b8a8;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+#featured-motor .car-of-year__vehicle {
+  top: auto;
+  bottom: 4%;
+  left: 57%;
+  width: 36%;
+}
+
+.favorite-car {
+  min-height: 129px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #211819 url('../img/bg-favorite-car.png') center / 100% 100% no-repeat;
+  color: #faf6f2;
+}
+
+.favorite-car::after {
+  content: '';
+  position: absolute;
+  top: 31px;
+  left: 56.07%;
+  width: 1px;
+  height: 50px;
+  background: rgb(196 178 168 / 17%);
+}
+
+.favorite-car__copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 30px 0 0 11.83%;
+}
+
+.favorite-car__badge {
+  flex: none;
+  width: 65.5px;
+  margin-top: 8px;
+}
+
+.favorite-car__text {
+  text-align: center;
+}
+
+.favorite-car h2 {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 26px;
+}
+
+.favorite-car p {
+  margin-top: 4px;
+  color: #e8e0db;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.favorite-car__stage {
+  position: absolute;
+  top: 0;
+  left: 61.83%;
+  width: 260px;
+  height: 114px;
+}
+
+.favorite-car__podium,
+.favorite-car__vehicle {
+  position: absolute;
+}
+
+.favorite-car__podium {
+  bottom: 0;
+  width: 100%;
+}
+
+#featured-mobil .favorite-car__vehicle {
+  top: 0;
+  left: 29%;
+  width: 45%;
+}
+
+#featured-motor .favorite-car__vehicle {
+  top: 1px;
+  left: 30%;
+  width: 40%;
+}
+
 .winners-section {
-  padding-top: 93px;
+  padding-top: 0;
 }
 
 .category-tabs {
@@ -359,7 +517,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
   gap: 30px;
-  margin-top: 63px;
+  margin-top: 32px;
   display: flex;
 }
 

@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Orbitron:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;600&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/img/background-hero.jpg" as="image">
   <link rel="stylesheet" href="assets/css/style-m.css">
-  <link rel="stylesheet" href="assets/css/featured-awards.css">
   <link rel="stylesheet" href="assets/css/gallery.css">
   <script defer src="assets/js/main-m.js"></script>
   <script defer src="assets/js/gallery.js"></script>
@@ -39,25 +38,31 @@
       </div>  
     </div>
     <div class="page-content">
-      <div class="year-section container" id="grid-oto-year" aria-labelledby="year-title">
-        <h2 class="section-title" id="year-title">Year</h2>
+      <div class="year-section container" id="grid-oto-year" aria-labelledby="winners-title">
+        <div id="pemenang">
+          <h2 class="section-title" id="winners-title">Otomotif Award</h2>
+          <div class="category-tabs" role="tablist" aria-label="Kategori kendaraan">
+            <button class="category-tab is-active" id="tab-mobil" type="button" role="tab" aria-selected="true" aria-controls="winner-grid featured-mobil" data-category="mobil">Mobil</button>
+            <button class="category-tab" id="tab-motor" type="button" role="tab" aria-selected="false" aria-controls="winner-motor featured-motor" tabindex="-1" data-category="motor">Motor</button>
+          </div>
+        </div>
         <div class="year-picker" aria-label="Pilih tahun GridOto Awards">
           <div class="year-track-wrapper">
             <div class="current-year"><img src="assets/img/gridoto-awards-year.png" alt="GridOto Awards 2026" width="123" height="72"></div>
           <div class="year-track" id="year-options" aria-label="Arsip penghargaan">
-            <button class="year-option is-active" type="button" data-year="2026" aria-label="GridOto Awards 2026" aria-pressed="true">2026</button>
-            <button class="year-option" type="button" data-year="2025" aria-label="GridOto Awards 2025" aria-pressed="false">2025</button>
-            <button class="year-option" type="button" data-year="2024" aria-label="GridOto Awards 2024" aria-pressed="false">2024</button>
-            <button class="year-option" type="button" data-year="2023" aria-label="GridOto Awards 2023" aria-pressed="false">2023</button>
-            <button class="year-option" type="button" data-year="2022" aria-label="GridOto Awards 2022" aria-pressed="false">2022</button>
-            <button class="year-option" type="button" data-year="2021" aria-label="GridOto Awards 2021" aria-pressed="false">2021</button>
-            <button class="year-option" type="button" data-year="2020" aria-label="GridOto Awards 2020" aria-pressed="false">2020</button>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2026" aria-current="date">2026</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2025">2025</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2024">2024</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2023">2023</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2022">2022</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2021">2021</a>
+            <a class="year-option" href="#" aria-label="GridOto Awards 2020">2020</a>
           </div>
           <button class="year-next" type="button" aria-label="Geser pilihan tahun berikutnya" aria-controls="year-options"><span class="chevron" aria-hidden="true"></span></button>
           </div>
         </div>
       </div>
-      <div class="featured-awards">
+      <div class="featured-awards container" id="featured-mobil">
         <a class="car-of-year" href="detail-m.html" aria-labelledby="car-of-year-title car-of-year-name">
           <div class="car-of-year__stage" aria-hidden="true">
             <img class="car-of-year__vehicle" src="assets/img/car-podium.png" alt="" width="1650" height="1224" loading="lazy" decoding="async">
@@ -69,26 +74,47 @@
             <p class="car-of-year__description">SUV 7-seater dengan desain modern,<br class="car-of-year__break"> kabin fleksibel, dan fitur keselamatan terkini.</p>
           </div>
         </a>
-        <section class="favorite-car" aria-labelledby="favorite-car-title">
+        <a class="favorite-car" href="detail-m.html" aria-labelledby="favorite-car-title favorite-car-name">
           <div class="favorite-car__copy">
             <img class="favorite-car__badge" src="assets/img/winner-2.png" alt="" width="131" height="118" loading="lazy" decoding="async">
             <div class="favorite-car__text">
               <h2 id="favorite-car-title">The Most Favorite Car of 2025</h2>
-              <p>Suzuki Fronx</p>
+              <p id="favorite-car-name">Suzuki Fronx</p>
             </div>
           </div>
           <div class="favorite-car__stage" aria-hidden="true">
             <img class="favorite-car__podium" src="assets/img/podium-favorite-car.png" alt="" width="520" height="86" loading="lazy" decoding="async">
             <img class="favorite-car__vehicle" src="assets/img/car-suzuki-fronx.png" alt="" width="300" height="300" loading="lazy" decoding="async">
           </div>
-        </section>
+        </a>
       </div>
-      <div class="winners-section container-wide" id="pemenang" aria-labelledby="winners-title">
-        <h2 class="section-title" id="winners-title">Otomotif Award</h2>
-        <div class="category-tabs" role="tablist" aria-label="Kategori kendaraan">
-          <button class="category-tab is-active" id="tab-mobil" type="button" role="tab" aria-selected="true" aria-controls="winner-grid" data-category="mobil">Mobil</button>
-          <button class="category-tab" id="tab-motor" type="button" role="tab" aria-selected="false" aria-controls="winner-motor" tabindex="-1" data-category="motor">Motor</button>
-        </div>
+      <div class="featured-awards container" id="featured-motor" hidden>
+        <a class="car-of-year" href="https://www.gridoto.com/read/224318315/honda-adv160-roadsync-boyong-penghargaan-paling-bergengsi-di-gridoto-award-2025?page=2" aria-labelledby="motor-of-year-title motor-of-year-name">
+          <div class="car-of-year__stage" aria-hidden="true">
+            <img class="car-of-year__vehicle" src="assets/img/motor-4.png" alt="" width="300" height="300" loading="lazy" decoding="async">
+          </div>
+          <div class="car-of-year__copy">
+            <img class="car-of-year__badge" src="assets/img/winner.png" alt="Winner" width="260" height="50" loading="lazy" decoding="async">
+            <h2 id="motor-of-year-title">Motorcycle of<br>The Year 2025</h2>
+            <p class="car-of-year__name" id="motor-of-year-name">Honda ADV160 RoadSync</p>
+            <p class="car-of-year__description">Skutik 160 cc dengan fitur konektivitas Honda RoadSync.</p>
+          </div>
+        </a>
+        <a class="favorite-car" href="https://www.motorplus-online.com/read/254318595/yamaha-borong-gridoto-award-2025-aerox-alpha-turbo-raih-the-most-favorite-motorcycle-2025?page=2" aria-labelledby="favorite-motor-title favorite-motor-name">
+          <div class="favorite-car__copy">
+            <img class="favorite-car__badge" src="assets/img/winner-2.png" alt="" width="131" height="118" loading="lazy" decoding="async">
+            <div class="favorite-car__text">
+              <h2 id="favorite-motor-title">The Most Favorite Motorcycle 2025</h2>
+              <p id="favorite-motor-name">Yamaha Aerox Alpha &quot;Turbo&quot;</p>
+            </div>
+          </div>
+          <div class="favorite-car__stage" aria-hidden="true">
+            <img class="favorite-car__podium" src="assets/img/podium-favorite-car.png" alt="" width="520" height="86" loading="lazy" decoding="async">
+            <img class="favorite-car__vehicle" src="assets/img/motor-3.png" alt="" width="300" height="300" loading="lazy" decoding="async">
+          </div>
+        </a>
+      </div>
+      <div class="winners-section container-wide" aria-labelledby="winners-title">
         <div id="winner-panel">
           <div class="winner-grid" id="winner-grid" role="tabpanel" aria-labelledby="tab-mobil" tabindex="0">
             <div class="winner-card">
